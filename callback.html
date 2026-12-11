@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ai情報站 授權完成</title></head>
+<body style="font-family:sans-serif;max-width:640px;margin:2em auto;padding:0 1em;line-height:1.7">
+<h1 id="t">授權結果</h1>
+<p id="msg">讀取中…</p>
+<textarea id="code" readonly style="width:100%;height:7em;font-size:16px;display:none"></textarea>
+<button id="copy" style="display:none;font-size:18px;padding:.5em 1em">複製授權碼</button>
+<script>
+const p = new URLSearchParams(location.search);
+const code = (p.get("code") || "").replace(/#_$/, "");
+const msg = document.getElementById("msg"), box = document.getElementById("code"), btn = document.getElementById("copy");
+if (code) {
+  msg.textContent = "授權成功。請按「複製授權碼」，把它交給 Grok Bot（1 小時內有效、只能用一次）。這頁不會把授權碼送到任何地方。";
+  box.value = code; box.style.display = btn.style.display = "block";
+  btn.onclick = () => { box.select(); navigator.clipboard && navigator.clipboard.writeText(code); btn.textContent = "已複製"; };
+} else if (p.get("error")) {
+  msg.textContent = "授權被取消或失敗：" + (p.get("error_description") || p.get("error"));
+} else {
+  msg.textContent = "這是 Ai情報站 發文工具的授權回傳頁。";
+}
+</script>
+</body></html>
